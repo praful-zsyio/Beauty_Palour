@@ -11,7 +11,7 @@ const path = require('path');
 dotenv.config();
 
 // Initialize SQLite DB (this runs table creation)
-require('./config/db');
+const { dbDriver } = require('./config/db');
 
 const errorHandler = require('./middleware/error');
 const { isEncryptionConfigured } = require('./utils/encryption');
@@ -68,7 +68,7 @@ app.get('/api/health', (req, res) => {
     res.status(200).json({
         success: true,
         message: '🌸 Kiran Beauty Salon API is running!',
-        database: 'SQLite (better-sqlite3)',
+        database: `SQLite (${dbDriver})`,
         dataFile: './data/kiran_beauty.db',
         encryption: isEncryptionConfigured() ? 'AES-256-GCM enabled' : 'not configured',
         timestamp: new Date().toISOString(),

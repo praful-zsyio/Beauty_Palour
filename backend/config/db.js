@@ -11,10 +11,7 @@ let db;
 let dbDriver = 'better-sqlite3';
 
 try {
-    const BetterSqlite3 = require('better-sqlite3');
-    db = new BetterSqlite3(dbPath);
-} catch (err) {
-    // Fallback to Node.js built-in node:sqlite (Node 22.5+/27) when native bindings aren't available
+    // Prefer Node.js built-in node:sqlite (Node 22.5+, 24, 26, 27) — zero native compilation needed on Render/Linux/Windows
     const { DatabaseSync } = require('node:sqlite');
     const rawDb = new DatabaseSync(dbPath);
     dbDriver = 'node:sqlite';
@@ -34,7 +31,11 @@ try {
             };
         },
     };
-    console.warn(`⚠️  better-sqlite3 native binding unavailable (${err.message}); using built-in node:sqlite`);
+} catch (err) {
+    // Fallback for older Node versions where better-sqlite3 is installed
+    const BetterSqlite3 = require('better-sqlite3');
+    db = new BetterSqlite3(dbPath);
+    dbDriver = 'better-sqlite3';
 }
 
 // Enable WAL mode for better performance
@@ -261,4 +262,4 @@ const generateAppointmentId = () => {
 
 initDB();
 
-module.exports = { db, generateAppointmentId };
+module.exports = { db, dbDriver, generateAppointmentId };
