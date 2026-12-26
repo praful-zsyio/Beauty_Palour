@@ -16,7 +16,7 @@ export default function Footer() {
                             <Link to="/" className="footer-logo">
                                 <GiFlowerTwirl className="footer-logo-icon" />
                                 <div>
-                                    <p className="footer-logo-name">Kiran Beauty</p>
+                                    <p className="footer-logo-name">Shivani Beauty</p>
                                     <p className="footer-logo-sub">Salon & Academy</p>
                                 </div>
                             </Link>
@@ -100,7 +100,7 @@ export default function Footer() {
                                 </div>
                                 <div className="contact-item">
                                     <FiMail className="contact-icon" />
-                                    <a href="mailto:info@kiranbeauty.com">info@kiranbeauty.com</a>
+                                    <a href="mailto:info@shivanibeauty.com">info@shivanibeauty.com</a>
                                 </div>
                                 <div className="contact-item">
                                     <FiClock className="contact-icon" />
@@ -118,7 +118,7 @@ export default function Footer() {
             <div className="footer-bottom">
                 <div className="container">
                     <div className="footer-bottom-inner">
-                        <p>© 2024 Kiran Beauty Salon & Academy. All rights reserved.</p>
+                        <p>© 2024 Shivani Beauty Salon & Academy. All rights reserved.</p>
                         <div className="footer-bottom-links">
                             <Link to="/privacy">Privacy Policy</Link>
                             <Link to="/terms">Terms of Service</Link>

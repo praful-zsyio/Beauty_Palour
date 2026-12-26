@@ -1,24 +1,24 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiArrowRight, FiCheck, FiCalendar } from 'react-icons/fi';
 import { Helmet } from 'react-helmet-async';
 import './Academy.css';
 
 const courses = [
-    { title: 'Professional Makeup Artist', duration: '3 Months', fee: '₹25,000', mode: 'Offline', emoji: '💄', features: ['Foundation & Contouring', 'Bridal Makeup', 'Airbrush Techniques', 'HD Makeup', 'Certification'] },
-    { title: 'Hair Styling & Coloring', duration: '2 Months', fee: '₹18,000', mode: 'Offline', emoji: '💇', features: ['Basic Hair Cuts', 'Coloring & Balayage', 'Keratin Treatment', 'Bridal Hair', 'Certification'] },
-    { title: 'Skin Care & Beautician', duration: '4 Months', fee: '₹30,000', mode: 'Hybrid', emoji: '✨', features: ['Facial Techniques', 'Skin Analysis', 'Chemical Peels', 'Anti-Aging Treatments', 'Certification'] },
-    { title: 'Nail Art Master Class', duration: '6 Weeks', fee: '₹12,000', mode: 'Offline', emoji: '💅', features: ['Basic Nail Art', 'Gel Extensions', '3D Nail Art', 'Nail Business', 'Certificate'] },
-    { title: 'Bridal Beauty Expert', duration: '1 Month', fee: '₹20,000', mode: 'Offline', emoji: '👰', features: ['Bridal Makeup', 'Mehendi Basics', 'Hair Styling', 'Saree Draping', 'Portfolio'] },
-    { title: 'Complete Beauty Diploma', duration: '6 Months', fee: '₹55,000', mode: 'Offline', emoji: '🎓', features: ['All Services', 'Business Training', 'Marketing Basics', 'Internship', 'Govt. Recognized Diploma'], featured: true },
+    { title: 'Professional Makeup Artist', duration: '3 Months', fee: '₹25,000', mode: 'Offline', image: '/images/makeup-engagement.jpg', features: ['Foundation & Contouring', 'Bridal Makeup', 'Airbrush Techniques', 'HD Makeup', 'Certification'] },
+    { title: 'Hair Styling & Coloring', duration: '2 Months', fee: '₹18,000', mode: 'Offline', image: '/images/hair-balayage.jpg', features: ['Basic Hair Cuts', 'Coloring & Balayage', 'Keratin Treatment', 'Bridal Hair', 'Certification'] },
+    { title: 'Skin Care & Beautician', duration: '4 Months', fee: '₹30,000', mode: 'Hybrid', image: '/images/cat-skin.jpg', features: ['Facial Techniques', 'Skin Analysis', 'Chemical Peels', 'Anti-Aging Treatments', 'Certification'] },
+    { title: 'Nail Art Master Class', duration: '6 Weeks', fee: '₹12,000', mode: 'Offline', image: '/images/cat-nails.jpg', features: ['Basic Nail Art', 'Gel Extensions', '3D Nail Art', 'Nail Business', 'Certificate'] },
+    { title: 'Bridal Beauty Expert', duration: '1 Month', fee: '₹20,000', mode: 'Offline', image: '/images/bridal-traditional.jpg', features: ['Bridal Makeup', 'Mehendi Basics', 'Hair Styling', 'Saree Draping', 'Portfolio'] },
+    { title: 'Complete Beauty Diploma', duration: '6 Months', fee: '₹55,000', mode: 'Offline', image: '/images/academy-vanity.jpg', features: ['All Services', 'Business Training', 'Marketing Basics', 'Internship', 'Govt. Recognized Diploma'], featured: true },
 ];
 
 export default function Academy() {
     return (
         <div>
             <Helmet>
-                <title>Beauty Academy | Kiran Beauty Salon & Academy</title>
-                <meta name="description" content="Join Kiran Beauty Academy. Professional makeup, hair styling, skincare and nail art courses with certification." />
+                <title>Beauty Academy | Shivani Beauty Salon & Academy</title>
+                <meta name="description" content="Join Shivani Beauty Academy. Professional makeup, hair styling, skincare and nail art courses with certification." />
             </Helmet>
 
             <section className="page-hero">
@@ -26,7 +26,7 @@ export default function Academy() {
                 <div className="container">
                     <motion.div className="page-hero-content" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                         <div className="section-label" style={{ justifyContent: 'center', color: 'rgba(255,255,255,0.7)' }}>Professional Training</div>
-                        <h1 className="page-hero-title">Kiran Beauty <span className="text-gold">Academy</span></h1>
+                        <h1 className="page-hero-title">Shivani Beauty <span className="text-gold">Academy</span></h1>
                         <p className="page-hero-desc">Launch your beauty career with industry-certified courses taught by expert artists</p>
                         <div className="academy-hero-stats">
                             {[{ n: '500+', l: 'Students Trained' }, { n: '95%', l: 'Placement Rate' }, { n: '10+', l: 'Courses' }, { n: '100%', l: 'Certified' }].map((s) => (
@@ -77,8 +77,15 @@ export default function Academy() {
                             <motion.div key={c.title} className={`course-card ${c.featured ? 'featured' : ''}`}
                                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
                                 whileHover={{ y: -8 }}>
-                                {c.featured && <div className="course-featured-badge">⭐ Most Popular</div>}
-                                <div className="course-emoji">{c.emoji}</div>
+                                {c.featured && <div className="course-featured-badge">Most Popular</div>}
+                                <div style={{ width: 'calc(100% + 4rem)', margin: '-2rem -2rem 1.25rem', aspectRatio: '4 / 3', overflow: 'hidden', borderBottom: '1px solid var(--border)' }}>
+                                    <img
+                                        src={c.image}
+                                        alt={c.title}
+                                        loading="lazy"
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
+                                    />
+                                </div>
                                 <h3 className="course-title">{c.title}</h3>
                                 <div className="course-meta">
                                     <span>⏱ {c.duration}</span>

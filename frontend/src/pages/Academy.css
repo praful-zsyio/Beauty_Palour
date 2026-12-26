@@ -31,18 +31,18 @@
 
 /* Feature Cards */
 .academy-feature-card {
-    background: white;
-    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border-radius: 0;
     padding: 2rem 1.5rem;
     text-align: center;
-    border: 1px solid rgba(244, 63, 94, 0.06);
-    box-shadow: 0 4px 20px rgba(26, 26, 46, 0.04);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(15, 20, 30, 0.04);
     transition: var(--transition-base);
 }
 
 .academy-feature-card:hover {
     box-shadow: var(--shadow-md);
-    border-color: rgba(244, 63, 94, 0.15);
+    border-color: var(--border);
 }
 
 .af-emoji {
@@ -77,11 +77,11 @@
 }
 
 .course-card {
-    background: white;
-    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border-radius: 0;
     padding: 1.75rem;
-    border: 1px solid rgba(244, 63, 94, 0.08);
-    box-shadow: 0 4px 20px rgba(26, 26, 46, 0.04);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(15, 20, 30, 0.04);
     transition: var(--transition-base);
     position: relative;
     display: flex;
@@ -91,13 +91,13 @@
 
 .course-card:hover {
     box-shadow: var(--shadow-md);
-    border-color: rgba(244, 63, 94, 0.2);
+    border-color: var(--border);
 }
 
 .course-card.featured {
     border-color: var(--rose-400);
-    box-shadow: 0 8px 40px rgba(244, 63, 94, 0.15);
-    background: linear-gradient(145deg, #fff1f2 0%, white 100%);
+    box-shadow: 0 8px 40px var(--border);
+    background: linear-gradient(145deg, #F7F4ED 0%, white 100%);
 }
 
 .course-featured-badge {
@@ -108,7 +108,7 @@
     background: var(--gradient-primary);
     color: white;
     padding: 4px 16px;
-    border-radius: var(--radius-full);
+    border-radius: 0;
     font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
@@ -154,7 +154,7 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 1rem;
-    border-top: 1px solid rgba(244, 63, 94, 0.08);
+    border-top: 1px solid var(--border);
     margin-top: auto;
 }
 
@@ -169,8 +169,8 @@
 
 /* CTA re-use */
 .academy-cta {
-    background: linear-gradient(160deg, #1a1a2e 0%, #2d1541 100%);
-    border-radius: var(--radius-xl);
+    background: var(--dark);
+    border-radius: 0;
     padding: 4rem;
     text-align: center;
     position: relative;
@@ -187,7 +187,7 @@
     height: 300px;
     top: -100px;
     left: -80px;
-    background: radial-gradient(circle, rgba(244, 63, 94, 0.15), transparent 70%);
+    background: radial-gradient(circle, var(--border), transparent 70%);
 }
 
 .cta-orb-2 {

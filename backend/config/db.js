@@ -1,4 +1,3 @@
-const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
 
@@ -7,7 +6,36 @@ const dataDir = path.join(__dirname, '..', 'data');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
 const dbPath = path.join(dataDir, 'kiran_beauty.db');
-const db = new Database(dbPath);
+
+let db;
+let dbDriver = 'better-sqlite3';
+
+try {
+    const BetterSqlite3 = require('better-sqlite3');
+    db = new BetterSqlite3(dbPath);
+} catch (err) {
+    // Fallback to Node.js built-in node:sqlite (Node 22.5+/27) when native bindings aren't available
+    const { DatabaseSync } = require('node:sqlite');
+    const rawDb = new DatabaseSync(dbPath);
+    dbDriver = 'node:sqlite';
+
+    const sanitizeParams = (params) => params.map((p) => (p === undefined ? null : p));
+
+    db = {
+        pragma: (statement) => rawDb.exec(`PRAGMA ${statement};`),
+        exec: (sql) => rawDb.exec(sql),
+        close: () => rawDb.close(),
+        prepare: (sql) => {
+            const stmt = rawDb.prepare(sql);
+            return {
+                run: (...params) => stmt.run(...sanitizeParams(params)),
+                get: (...params) => stmt.get(...sanitizeParams(params)),
+                all: (...params) => stmt.all(...sanitizeParams(params)),
+            };
+        },
+    };
+    console.warn(`⚠️  better-sqlite3 native binding unavailable (${err.message}); using built-in node:sqlite`);
+}
 
 // Enable WAL mode for better performance
 db.pragma('journal_mode = WAL');
@@ -196,7 +224,7 @@ const initDB = () => {
             ['Bridal Hair Styling', 'Look breathtaking on your big day with our signature bridal hair styling. Includes trial session and wedding day service.', 'Perfect bridal look for your big day', 'Hair', 3500, 3000, 120, 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800', JSON.stringify(['Hair Trial Session', 'Updo / Half-up Style', 'Accessories Pinning', 'Final Touch-up']), JSON.stringify(['Free Veil Pinning', 'Hair Accessories Kit']), JSON.stringify(['bridal', 'wedding', 'updo']), 1, 0, 4],
 
             // SKIN
-            ['Classic Facial', 'Revitalize your skin with our signature classic facial. Deep cleansing, exfoliation, and hydration for a glowing complexion.', 'Deep cleanse & hydration glow', 'Skin', 1200, 999, 60, 'https://images.unsplash.com/photo-1512290923902-8a9f81dc2069?w=800', JSON.stringify(['Deep Cleansing', 'Steam', 'Exfoliation', 'Mask & Moisturization']), JSON.stringify(['Free Face Massage', 'Toner Application']), JSON.stringify(['facial', 'skincare', 'glow']), 1, 1, 5],
+            ['Classic Facial', 'Revitalize your skin with our signature classic facial. Deep cleansing, exfoliation, and hydration for a glowing complexion.', 'Deep cleanse & hydration glow', 'Skin', 1200, 999, 60, '/images/cat-skin.jpg', JSON.stringify(['Deep Cleansing', 'Steam', 'Exfoliation', 'Mask & Moisturization']), JSON.stringify(['Free Face Massage', 'Toner Application']), JSON.stringify(['facial', 'skincare', 'glow']), 1, 1, 5],
             ['Anti-Aging Treatment', 'Turn back the clock with our advanced anti-aging facial. Targets fine lines, wrinkles, and loss of elasticity for youthful skin.', 'Reduce fine lines & look younger', 'Skin', 3500, 3000, 90, 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800', JSON.stringify(['Skin Analysis', 'Collagen Infusion', 'Microcurrent Therapy', 'Eye Treatment']), JSON.stringify(['Free Serum Application', 'Sunscreen']), JSON.stringify(['anti-aging', 'wrinkles', 'collagen']), 1, 0, 6],
             ['Acne Treatment Facial', 'Targeted treatment for acne-prone skin. Reduces breakouts, controls sebum, and calms inflammation for clearer skin.', 'Clear skin & reduced breakouts', 'Skin', 1800, 1500, 75, 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=800', JSON.stringify(['Deep Pore Cleansing', 'Extraction', 'LED Light Therapy', 'Soothing Mask']), JSON.stringify(['Free Spot Treatment', 'Acne Gel Sample']), JSON.stringify(['acne', 'pimples', 'clear skin']), 0, 1, 7],
 

@@ -40,8 +40,8 @@ export default function Contact() {
     return (
         <div>
             <Helmet>
-                <title>Contact Us | Kiran Beauty Salon & Academy</title>
-                <meta name="description" content="Get in touch with Kiran Beauty Salon & Academy. We're here to answer your questions and help you book appointments." />
+                <title>Contact Us | Shivani Beauty Salon & Academy</title>
+                <meta name="description" content="Get in touch with Shivani Beauty Salon & Academy. We're here to answer your questions and help you book appointments." />
             </Helmet>
 
             <section className="page-hero">
@@ -65,7 +65,7 @@ export default function Contact() {
                                 {[
                                     { Icon: FiMapPin, title: 'Our Location', lines: ['Men Corner, Kaka Complex, New Kaka Complex', 'Pithampur Industrial Area, Sagour Kuti', 'Pithampur, Madhya Pradesh 454775'] },
                                     { Icon: FiPhone, title: 'Phone Number', lines: ['+91 6265175996'] },
-                                    { Icon: FiMail, title: 'Email Address', lines: ['info@kiranbeauty.com', 'academy@kiranbeauty.com'] },
+                                    { Icon: FiMail, title: 'Email Address', lines: ['info@shivanibeauty.com', 'academy@shivanibeauty.com'] },
                                     { Icon: FiClock, title: 'Working Hours', lines: ['Mon–Sat: 9:00 AM – 8:00 PM', 'Sunday: 10:00 AM – 6:00 PM'] },
                                 ].map((item) => (
                                     <div key={item.title} className="contact-info-card">
@@ -152,8 +152,8 @@ export default function Contact() {
                     </motion.div>
                     <div style={{ borderRadius: 'var(--radius-xl)', overflow: 'hidden', boxShadow: '0 20px 60px rgba(26,26,46,0.12)', border: '1px solid rgba(244,63,94,0.08)' }}>
                         <iframe
-                            title="Kiran Beauty Salon Location"
-                            src="https://maps.google.com/maps?q=Kiran%20Beauty%20Salon%20Pithampur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            title="Shivani Beauty Salon Location"
+                            src="https://maps.google.com/maps?q=Shivani%20Beauty%20Salon%20Pithampur&t=&z=15&ie=UTF8&iwloc=&output=embed"
                             width="100%"
                             height="380"
                             style={{ border: 0, display: 'block' }}

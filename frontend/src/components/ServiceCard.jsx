@@ -1,73 +1,68 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiClock, FiStar, FiArrowRight } from 'react-icons/fi';
-import { BiRupee } from 'react-icons/bi';
+import { GiFlowerTwirl, GiLipstick, GiNails, GiHairStrands } from 'react-icons/gi';
 import './ServiceCard.css';
 
-const categoryColors = {
-    Hair: { bg: '#fdf2f8', accent: '#ec4899', text: '#be185d' },
-    Skin: { bg: '#fff7ed', accent: '#f97316', text: '#c2410c' },
-    Nails: { bg: '#f0fdf4', accent: '#22c55e', text: '#166534' },
-    Makeup: { bg: '#fff1f2', accent: '#f43f5e', text: '#be123c' },
-    Spa: { bg: '#f0f9ff', accent: '#0ea5e9', text: '#075985' },
-    Bridal: { bg: '#fef9e7', accent: '#d4a843', text: '#92400e' },
-    Academy: { bg: '#f5f3ff', accent: '#8b5cf6', text: '#5b21b6' },
+const categoryIcons = {
+    Hair: GiHairStrands,
+    Skin: GiFlowerTwirl,
+    Nails: GiNails,
+    Makeup: GiLipstick,
+    Spa: GiFlowerTwirl,
+    Bridal: GiFlowerTwirl,
+    Academy: GiFlowerTwirl,
+};
+
+const categoryFallbackImages = {
+    Hair: '/images/cat-hair.jpg',
+    Skin: '/images/cat-skin.jpg',
+    Nails: '/images/cat-nails.jpg',
+    Makeup: '/images/cat-makeup.jpg',
+    Spa: '/images/cat-spa.jpg',
+    Bridal: '/images/cat-bridal.jpg',
+    Academy: '/images/academy-vanity.jpg',
 };
 
 export default function ServiceCard({ service, index = 0 }) {
-    const colors = categoryColors[service.category] || categoryColors.Other || { bg: '#f8fafc', accent: '#64748b', text: '#334155' };
     const discount = service.discountedPrice && service.discountedPrice < service.price;
     const discountPct = discount ? Math.round(((service.price - service.discountedPrice) / service.price) * 100) : 0;
+    const imageSrc = service.thumbnail || categoryFallbackImages[service.category] || '/images/studio-editorial.jpg';
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.5, delay: index * 0.08 }}
-            whileHover={{ y: -8 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.55, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="service-card"
         >
             <div className="service-card-image">
-                {service.thumbnail ? (
-                    <img src={service.thumbnail} alt={service.name} loading="lazy" />
-                ) : (
-                    <div className="service-card-placeholder" style={{ background: colors.bg }}>
-                        <span style={{ fontSize: '3rem' }}>
-                            {service.category === 'Hair' ? '💇' : service.category === 'Skin' ? '✨' :
-                                service.category === 'Nails' ? '💅' : service.category === 'Makeup' ? '💄' :
-                                    service.category === 'Bridal' ? '👰' : service.category === 'Spa' ? '🧖' : '🌸'}
-                        </span>
-                    </div>
-                )}
+                <img src={imageSrc} alt={service.name} loading="lazy" />
                 <div className="service-card-badges">
-                    <span className="svc-badge" style={{ background: colors.bg, color: colors.text }}>
-                        {service.category}
-                    </span>
+                    <span className="svc-badge">{service.category}</span>
                     {discount && (
-                        <span className="svc-badge" style={{ background: '#fef2f2', color: '#dc2626' }}>
-                            -{discountPct}%
-                        </span>
+                        <span className="svc-badge svc-badge-accent">-{discountPct}%</span>
                     )}
                     {service.isFeatured && (
-                        <span className="svc-badge" style={{ background: '#fef9e7', color: '#92400e' }}>
-                            ⭐ Featured
-                        </span>
+                        <span className="svc-badge svc-badge-dark">Featured</span>
                     )}
                 </div>
             </div>
 
             <div className="service-card-body">
                 <h3 className="service-card-title">{service.name}</h3>
-                <p className="service-card-desc">{service.shortDescription || service.description?.slice(0, 80) + '...'}</p>
+                <p className="service-card-desc">
+                    {service.shortDescription || (service.description ? service.description.slice(0, 90) + '...' : '')}
+                </p>
 
                 <div className="service-card-meta">
                     <span className="svc-rating">
-                        <FiStar size={13} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
+                        <FiStar size={12} style={{ color: 'var(--brass)', fill: 'var(--brass)' }} />
                         {service.ratings?.toFixed(1) || '5.0'} ({service.numReviews || 0})
                     </span>
                     <span className="svc-duration">
-                        <FiClock size={13} style={{ color: colors.accent }} />
+                        <FiClock size={12} />
                         {service.duration} min
                     </span>
                 </div>
@@ -79,8 +74,8 @@ export default function ServiceCard({ service, index = 0 }) {
                         )}
                         <span className="price-main">₹{(service.discountedPrice || service.price).toLocaleString()}</span>
                     </div>
-                    <Link to={`/services/${service._id}`} className="btn btn-primary btn-sm service-btn">
-                        View <FiArrowRight size={13} />
+                    <Link to={`/services/${service._id}`} className="btn btn-ink btn-sm service-btn">
+                        View <FiArrowRight size={12} />
                     </Link>
                 </div>
             </div>

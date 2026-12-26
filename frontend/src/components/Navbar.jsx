@@ -1,8 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiUser, FiLogOut, FiCalendar, FiChevronDown } from 'react-icons/fi';
-import { GiFlowerTwirl } from 'react-icons/gi';
+import { FiUser, FiLogOut, FiCalendar, FiChevronDown } from 'react-icons/fi';
 import { useAuthStore } from '../store';
 import toast from 'react-hot-toast';
 import './Navbar.css';
@@ -25,16 +24,29 @@ export default function Navbar() {
     const location = useLocation();
     const userMenuRef = useRef(null);
 
+    const isHome = location.pathname === '/';
+
     useEffect(() => {
-        const handleScroll = () => setIsScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', handleScroll);
+        const handleScroll = () => {
+            const threshold = isHome ? Math.max(80, window.innerHeight - 80) : 24;
+            setIsScrolled(window.scrollY > threshold);
+        };
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [isHome]);
 
     useEffect(() => {
         setIsMobileOpen(false);
         setIsUserMenuOpen(false);
     }, [location]);
+
+    useEffect(() => {
+        document.body.style.overflow = isMobileOpen ? 'hidden' : '';
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [isMobileOpen]);
 
     useEffect(() => {
         const handleClickOutside = (e) => {
@@ -52,150 +64,144 @@ export default function Navbar() {
         navigate('/');
     };
 
-    const isHome = location.pathname === '/';
+    const isLight = !isMobileOpen && (isScrolled || !isHome);
 
     return (
-        <motion.nav
-            className={`navbar ${isScrolled || !isHome ? 'scrolled' : ''}`}
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-        >
-            <div className="nav-container">
-                {/* Logo */}
-                <Link to="/" className="nav-logo">
-                    <GiFlowerTwirl className="logo-icon" />
-                    <div className="logo-text">
-                        <span className="logo-name">Kiran</span>
-                        <span className="logo-sub">Beauty & Academy</span>
-                    </div>
-                </Link>
+        <>
+            <header className={`navbar ${isLight ? 'light' : 'dark'} ${isMobileOpen ? 'menu-open' : ''}`}>
+                <div className="nav-container">
+                    {/* Left: Architectural 3-bar burger + primary action */}
+                    <div className="nav-left">
+                        <button
+                            className={`burger-btn ${isMobileOpen ? 'open' : ''}`}
+                            onClick={() => setIsMobileOpen((v) => !v)}
+                            aria-label="Toggle menu"
+                            aria-expanded={isMobileOpen}
+                        >
+                            <span />
+                            <span />
+                            <span />
+                        </button>
 
-                {/* Desktop Nav */}
-                <ul className="nav-links">
-                    {navLinks.map((link) => (
-                        <li key={link.path}>
-                            <NavLink
-                                to={link.path}
-                                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                            >
-                                {link.name}
-                                <span className="nav-link-line" />
-                            </NavLink>
-                        </li>
-                    ))}
-                </ul>
-
-                {/* Actions */}
-                <div className="nav-actions">
-                    <Link to="/book" className="btn btn-primary btn-sm">
-                        <FiCalendar size={14} />
-                        Book Now
-                    </Link>
-
-                    {user ? (
-                        <div className="user-menu" ref={userMenuRef}>
-                            <button
-                                className="user-trigger"
-                                onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                            >
-                                <div className="user-avatar">
-                                    {user.name?.charAt(0).toUpperCase()}
-                                </div>
-                                <FiChevronDown
-                                    size={14}
-                                    style={{
-                                        transform: isUserMenuOpen ? 'rotate(180deg)' : 'none',
-                                        transition: 'transform 0.3s',
-                                    }}
-                                />
-                            </button>
-                            <AnimatePresence>
-                                {isUserMenuOpen && (
-                                    <motion.div
-                                        className="user-dropdown"
-                                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <div className="user-info">
-                                            <p className="user-name">{user.name}</p>
-                                            <p className="user-email">{user.email}</p>
-                                        </div>
-                                        <Link to="/dashboard" className="dropdown-item">
-                                            <FiUser size={15} /> My Dashboard
-                                        </Link>
-                                        <Link to="/book" className="dropdown-item">
-                                            <FiCalendar size={15} /> Book Appointment
-                                        </Link>
-                                        <button className="dropdown-item danger" onClick={handleLogout}>
-                                            <FiLogOut size={15} /> Sign Out
-                                        </button>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    ) : (
-                        <Link to="/login" className="btn btn-outline btn-sm">
-                            Sign In
+                        <Link to="/book" className="nav-book-link">
+                            Book Now
                         </Link>
-                    )}
+                    </div>
 
-                    {/* Mobile Toggle */}
-                    <button
-                        className="mobile-toggle"
-                        onClick={() => setIsMobileOpen(!isMobileOpen)}
-                        aria-label="Toggle menu"
-                    >
-                        {isMobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {isMobileOpen && (
-                    <motion.div
-                        className="mobile-menu"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                    >
-                        {navLinks.map((link, i) => (
-                            <motion.div
-                                key={link.path}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: i * 0.06 }}
-                            >
+                    {/* Center: Subtle wide uppercase links on desktop */}
+                    <ul className="nav-links">
+                        {navLinks.map((link) => (
+                            <li key={link.path}>
                                 <NavLink
                                     to={link.path}
-                                    className={({ isActive }) => `mobile-link ${isActive ? 'active' : ''}`}
+                                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                                >
+                                    {link.name}
+                                    <span className="nav-link-line" />
+                                </NavLink>
+                            </li>
+                        ))}
+                    </ul>
+
+                    {/* Right: Wordmark + Account */}
+                    <div className="nav-right">
+                        {user ? (
+                            <div className="user-menu" ref={userMenuRef}>
+                                <button
+                                    className="user-trigger"
+                                    onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                                    aria-label="Account menu"
+                                >
+                                    <span className="user-avatar">
+                                        {user.name?.charAt(0).toUpperCase()}
+                                    </span>
+                                    <FiChevronDown
+                                        size={13}
+                                        style={{
+                                            transform: isUserMenuOpen ? 'rotate(180deg)' : 'none',
+                                            transition: 'transform 0.25s',
+                                        }}
+                                    />
+                                </button>
+                                <AnimatePresence>
+                                    {isUserMenuOpen && (
+                                        <motion.div
+                                            className="user-dropdown"
+                                            initial={{ opacity: 0, y: 8 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: 6 }}
+                                            transition={{ duration: 0.2 }}
+                                        >
+                                            <div className="user-info">
+                                                <p className="user-name">{user.name}</p>
+                                                <p className="user-email">{user.email}</p>
+                                            </div>
+                                            <Link to="/dashboard" className="dropdown-item">
+                                                <FiUser size={14} /> My Dashboard
+                                            </Link>
+                                            <Link to="/book" className="dropdown-item">
+                                                <FiCalendar size={14} /> Book Appointment
+                                            </Link>
+                                            <button className="dropdown-item danger" onClick={handleLogout}>
+                                                <FiLogOut size={14} /> Sign Out
+                                            </button>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        ) : (
+                            <Link to="/login" className="nav-auth-link">
+                                Sign In
+                            </Link>
+                        )}
+
+                        <Link to="/" className="nav-logo">
+                            <span className="logo-name">Shivani</span>
+                            <span className="logo-sub">Beauty & Academy</span>
+                        </Link>
+                    </div>
+                </div>
+            </header>
+
+            {/* Full-screen dark wipe-down overlay menu */}
+            <div className={`menu-overlay ${isMobileOpen ? 'open' : ''}`} aria-hidden={!isMobileOpen}>
+                <div className="menu-overlay-inner">
+                    <nav className="menu-overlay-links">
+                        {navLinks.map((link, i) => (
+                            <div className="menu-link-mask" key={link.path}>
+                                <NavLink
+                                    to={link.path}
+                                    className={({ isActive }) => `menu-overlay-link ${isActive ? 'active' : ''}`}
+                                    style={{ transitionDelay: isMobileOpen ? `${0.14 + i * 0.055}s` : '0s' }}
+                                    onClick={() => setIsMobileOpen(false)}
                                 >
                                     {link.name}
                                 </NavLink>
-                            </motion.div>
+                            </div>
                         ))}
-                        <div className="mobile-actions">
-                            <Link to="/book" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                                <FiCalendar size={15} /> Book Now
+                    </nav>
+
+                    <div className="menu-overlay-footer">
+                        <Link to="/book" className="btn btn-brass" onClick={() => setIsMobileOpen(false)}>
+                            <FiCalendar size={14} /> Book Now
+                        </Link>
+                        {!user ? (
+                            <Link to="/login" className="btn btn-ghost" onClick={() => setIsMobileOpen(false)}>
+                                Sign In
                             </Link>
-                            {!user && (
-                                <Link to="/login" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>
-                                    Sign In
+                        ) : (
+                            <>
+                                <Link to="/dashboard" className="btn btn-ghost" onClick={() => setIsMobileOpen(false)}>
+                                    <FiUser size={14} /> My Dashboard
                                 </Link>
-                            )}
-                            {user && (
-                                <button className="btn btn-outline" onClick={handleLogout} style={{ width: '100%' }}>
-                                    <FiLogOut size={15} /> Sign Out
+                                <button className="btn btn-ghost" onClick={handleLogout}>
+                                    <FiLogOut size={14} /> Sign Out
                                 </button>
-                            )}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.nav>
+                            </>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </>
     );
 }

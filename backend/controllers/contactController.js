@@ -1,6 +1,13 @@
 const { Resend } = require('resend');
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+let resendClient = null;
+const getResend = () => {
+    if (!process.env.RESEND_API_KEY) return null;
+    if (!resendClient) {
+        resendClient = new Resend(process.env.RESEND_API_KEY);
+    }
+    return resendClient;
+};
 
 // @desc    Send contact form email
 // @route   POST /api/contact
@@ -190,6 +197,15 @@ exports.sendContactEmail = async (req, res) => {
 </html>`;
 
     try {
+        const resend = getResend();
+        if (!resend) {
+            console.warn('RESEND_API_KEY not configured; skipping outbound email send.');
+            return res.status(200).json({
+                success: true,
+                message: 'Your message has been received! (Email notifications are disabled because RESEND_API_KEY is not configured.)',
+            });
+        }
+
         // Send notification to salon owner
         const ownerResponse = await resend.emails.send({
             from: `Kiran Beauty Salon <${fromAddress}>`,
@@ -235,6 +251,8 @@ exports.sendContactEmail = async (req, res) => {
 // @access  Private/Admin
 exports.sendBatchEmails = async (req, res) => {
     try {
+        const resend = getResend();
+        if (!resend) return res.status(503).json({ success: false, message: 'RESEND_API_KEY is not configured' });
         const { emails } = req.body; // Array of email objects
         const data = await resend.batch.send(emails);
         res.status(200).json({ success: true, data });
@@ -248,6 +266,8 @@ exports.sendBatchEmails = async (req, res) => {
 // @access  Private/Admin
 exports.retrieveEmail = async (req, res) => {
     try {
+        const resend = getResend();
+        if (!resend) return res.status(503).json({ success: false, message: 'RESEND_API_KEY is not configured' });
         const data = await resend.emails.get(req.params.id);
         res.status(200).json({ success: true, data });
     } catch (err) {
@@ -260,6 +280,8 @@ exports.retrieveEmail = async (req, res) => {
 // @access  Private/Admin
 exports.updateEmail = async (req, res) => {
     try {
+        const resend = getResend();
+        if (!resend) return res.status(503).json({ success: false, message: 'RESEND_API_KEY is not configured' });
         const { scheduledAt } = req.body;
         const data = await resend.emails.update({ id: req.params.id, scheduledAt });
         res.status(200).json({ success: true, data });
@@ -273,6 +295,8 @@ exports.updateEmail = async (req, res) => {
 // @access  Private/Admin
 exports.cancelEmail = async (req, res) => {
     try {
+        const resend = getResend();
+        if (!resend) return res.status(503).json({ success: false, message: 'RESEND_API_KEY is not configured' });
         const data = await resend.emails.cancel(req.params.id);
         res.status(200).json({ success: true, data });
     } catch (err) {
@@ -285,6 +309,8 @@ exports.cancelEmail = async (req, res) => {
 // @access  Private/Admin
 exports.listEmails = async (req, res) => {
     try {
+        const resend = getResend();
+        if (!resend) return res.status(503).json({ success: false, message: 'RESEND_API_KEY is not configured' });
         const { data, error } = await resend.emails.list();
         if (error) throw error;
         res.status(200).json({ success: true, data });
@@ -298,6 +324,8 @@ exports.listEmails = async (req, res) => {
 // @access  Private/Admin
 exports.listAttachments = async (req, res) => {
     try {
+        const resend = getResend();
+        if (!resend) return res.status(503).json({ success: false, message: 'RESEND_API_KEY is not configured' });
         const { data, error } = await resend.emails.attachments.list({ emailId: req.params.emailId });
         if (error) throw error;
         res.status(200).json({ success: true, data });
@@ -311,6 +339,8 @@ exports.listAttachments = async (req, res) => {
 // @access  Private/Admin
 exports.retrieveAttachment = async (req, res) => {
     try {
+        const resend = getResend();
+        if (!resend) return res.status(503).json({ success: false, message: 'RESEND_API_KEY is not configured' });
         const { data, error } = await resend.emails.attachments.get({ id: req.params.id, emailId: req.params.emailId });
         if (error) throw error;
         res.status(200).json({ success: true, data });

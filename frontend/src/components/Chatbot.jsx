@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMessageSquare, FiX, FiSend, FiMinimize2 } from 'react-icons/fi';
 import { api } from '../store';
@@ -8,7 +8,7 @@ export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [message, setMessage] = useState('');
     const [chat, setChat] = useState([
-        { msg: "Hello! I'm your Kiran Beauty assistant. 🌸 How can I help you today?", type: 'bot' }
+        { msg: "Hello! I'm your Shivani Beauty assistant. 🌸 How can I help you today?", type: 'bot' }
     ]);
     const [isLoading, setIsLoading] = useState(false);
     const scrollRef = useRef(null);

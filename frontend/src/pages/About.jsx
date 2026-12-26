@@ -5,14 +5,14 @@ import { Helmet } from 'react-helmet-async';
 import './About.css';
 
 const team = [
-    { name: 'Kiran Sharma', role: 'Founder & Lead Artist', emoji: '👸', exp: '15+ years' },
-    { name: 'Priya Gupta', role: 'Bridal Specialist', emoji: '💍', exp: '10+ years' },
-    { name: 'Riya Joshi', role: 'Hair Expert', emoji: '💇', exp: '8+ years' },
-    { name: 'Anjali Verma', role: 'Skin Therapist', emoji: '✨', exp: '7+ years' },
+    { name: 'Shivani Sharma', role: 'Founder & Lead Artist', image: '/images/makeup-engagement.jpg', exp: '15+ years' },
+    { name: 'Priya Gupta', role: 'Bridal Specialist', image: '/images/bridal-traditional.jpg', exp: '10+ years' },
+    { name: 'Riya Joshi', role: 'Hair Expert', image: '/images/hair-balayage.jpg', exp: '8+ years' },
+    { name: 'Anjali Verma', role: 'Skin Therapist', image: '/images/cat-skin.jpg', exp: '7+ years' },
 ];
 
 const milestones = [
-    { year: '2009', title: 'Founded', desc: 'Kiran Beauty Salon opened its doors in Pithampur' },
+    { year: '2009', title: 'Founded', desc: 'Shivani Beauty Salon opened its doors in Pithampur' },
     { year: '2014', title: 'Academy Launch', desc: 'Started professional beauty academy courses' },
     { year: '2018', title: 'Award Winning', desc: 'Received Best Bridal Salon award in MP' },
     { year: '2022', title: '5000+ Clients', desc: 'Crossed milestone of 5000 satisfied customers' },
@@ -23,8 +23,8 @@ export default function About() {
     return (
         <div>
             <Helmet>
-                <title>About Us | Kiran Beauty Salon & Academy</title>
-                <meta name="description" content="Learn about Kiran Beauty Salon & Academy — 15+ years of excellence in beauty services and professional training." />
+                <title>About Us | Shivani Beauty Salon & Academy</title>
+                <meta name="description" content="Learn about Shivani Beauty Salon & Academy — 15+ years of excellence in beauty services and professional training." />
             </Helmet>
 
             {/* Hero */}
@@ -33,7 +33,7 @@ export default function About() {
                 <div className="container">
                     <motion.div className="page-hero-content" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
                         <div className="section-label" style={{ justifyContent: 'center', color: 'rgba(255,255,255,0.7)' }}>Our Story</div>
-                        <h1 className="page-hero-title">About <span className="text-gold">Kiran Beauty</span></h1>
+                        <h1 className="page-hero-title">About <span className="text-gold">Shivani Beauty</span></h1>
                         <p className="page-hero-desc">15+ years of transforming beauty, empowering confidence, and nurturing talent</p>
                     </motion.div>
                 </div>
@@ -44,10 +44,14 @@ export default function About() {
                 <div className="container">
                     <div className="about-story-grid">
                         <motion.div className="about-story-visual" initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                            <div className="story-big-card">
-                                <div className="story-emoji">🌸</div>
+                            <div className="story-big-card" style={{ padding: 0, overflow: 'hidden', position: 'relative' }}>
+                                <img
+                                    src="/images/studio-editorial.jpg"
+                                    alt="Shivani Beauty Salon & Academy atelier"
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                                />
                                 <div className="story-badge-floating">
-                                    <FiAward style={{ color: '#d4a843' }} />
+                                    <FiAward style={{ color: 'var(--brass)' }} />
                                     <span>Est. 2009</span>
                                 </div>
                             </div>
@@ -60,7 +64,7 @@ export default function About() {
                         <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
                             <div className="section-label">Who We Are</div>
                             <h2 className="section-title">A Legacy of <span className="text-gradient">Beauty</span></h2>
-                            <p className="about-desc">Founded in 2009 by Kiran Sharma, Kiran Beauty Salon & Academy has grown from a small neighbourhood salon to a premier beauty destination in Pithampur, Madhya Pradesh.</p>
+                            <p className="about-desc">Founded in 2009 by Shivani Sharma, Shivani Beauty Salon & Academy has grown from a small neighbourhood salon to a premier beauty destination in Pithampur, Madhya Pradesh.</p>
                             <p className="about-desc">We believe that beauty is more than skin deep — it's about confidence, self-expression, and artistry. Our team of internationally trained experts brings global trends to every client, while keeping the warmth and care of a family salon.</p>
                             <div className="about-values">
                                 {['Premium quality products only', 'Hygiene-first approach', 'Personalized care for every client', 'Continuous learning & innovation'].map((v) => (
@@ -112,7 +116,14 @@ export default function About() {
                             <motion.div key={member.name} className="team-card"
                                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                                 whileHover={{ y: -8 }}>
-                                <div className="team-avatar">{member.emoji}</div>
+                                <div className="team-avatar" style={{ padding: 0, overflow: 'hidden', width: '100%', height: 220, borderRadius: 0 }}>
+                                    <img
+                                        src={member.image}
+                                        alt={member.name}
+                                        loading="lazy"
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
+                                    />
+                                </div>
                                 <h3 className="team-name">{member.name}</h3>
                                 <p className="team-role">{member.role}</p>
                                 <span className="team-exp">{member.exp} experience</span>

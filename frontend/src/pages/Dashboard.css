@@ -25,7 +25,7 @@
     font-family: var(--font-heading);
     font-size: 1.75rem;
     font-weight: 700;
-    box-shadow: 0 4px 20px rgba(244, 63, 94, 0.4);
+    box-shadow: 0 4px 20px var(--border);
 }
 
 .dashboard-hero-name {
@@ -40,7 +40,7 @@
     background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: var(--radius-lg);
+    border-radius: 0;
     padding: 0.75rem 1.5rem;
     display: flex;
     flex-direction: column;
@@ -73,12 +73,12 @@
 }
 
 .dash-stat-card {
-    background: white;
-    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border-radius: 0;
     padding: 1.5rem;
     text-align: center;
-    border: 1px solid rgba(244, 63, 94, 0.06);
-    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.04);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(15, 20, 30, 0.04);
 }
 
 .dash-stat-icon {
@@ -104,7 +104,7 @@
     display: flex;
     gap: 0.5rem;
     margin-bottom: 1.75rem;
-    border-bottom: 2px solid rgba(244, 63, 94, 0.08);
+    border-bottom: 2px solid var(--border);
 }
 
 .dash-tab {
@@ -173,14 +173,14 @@
 }
 
 .apt-card {
-    background: white;
-    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border-radius: 0;
     padding: 1.25rem 1.5rem;
     display: flex;
     align-items: center;
     gap: 1rem;
-    border: 1px solid rgba(244, 63, 94, 0.06);
-    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.04);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(15, 20, 30, 0.04);
     transition: var(--transition-base);
 }
 
@@ -230,7 +230,7 @@
 
 .apt-status {
     padding: 3px 12px;
-    border-radius: var(--radius-full);
+    border-radius: 0;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: capitalize;
@@ -249,7 +249,7 @@
     background: none;
     border: 1px solid #fca5a5;
     color: #dc2626;
-    border-radius: var(--radius-full);
+    border-radius: 0;
     padding: 4px 10px;
     font-size: 0.72rem;
     font-weight: 600;
@@ -264,10 +264,10 @@
 
 /* Profile */
 .profile-form {
-    background: white;
-    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border-radius: 0;
     padding: 1.75rem;
-    border: 1px solid rgba(244, 63, 94, 0.06);
+    border: 1px solid var(--border);
 }
 
 .profile-actions {

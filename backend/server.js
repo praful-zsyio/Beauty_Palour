@@ -14,6 +14,7 @@ dotenv.config();
 require('./config/db');
 
 const errorHandler = require('./middleware/error');
+const { isEncryptionConfigured } = require('./utils/encryption');
 
 const app = express();
 
@@ -69,6 +70,7 @@ app.get('/api/health', (req, res) => {
         message: '🌸 Kiran Beauty Salon API is running!',
         database: 'SQLite (better-sqlite3)',
         dataFile: './data/kiran_beauty.db',
+        encryption: isEncryptionConfigured() ? 'AES-256-GCM enabled' : 'not configured',
         timestamp: new Date().toISOString(),
         version: '1.0.0',
     });

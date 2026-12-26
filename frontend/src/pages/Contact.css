@@ -23,22 +23,22 @@
     align-items: flex-start;
     gap: 1rem;
     padding: 1.25rem;
-    background: white;
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(244, 63, 94, 0.08);
-    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.04);
+    background: var(--paper);
+    border-radius: 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(15, 20, 30, 0.04);
     transition: var(--transition-base);
 }
 
 .contact-info-card:hover {
     transform: translateX(4px);
-    border-color: rgba(244, 63, 94, 0.2);
+    border-color: var(--border);
 }
 
 .info-icon-box {
     width: 44px;
     height: 44px;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     background: var(--rose-50);
     color: var(--rose-500);
     display: flex;
@@ -61,11 +61,11 @@
 }
 
 .contact-form-card {
-    background: white;
-    border-radius: var(--radius-xl);
+    background: var(--paper);
+    border-radius: 0;
     padding: 2.5rem;
-    box-shadow: 0 20px 60px rgba(26, 26, 46, 0.08);
-    border: 1px solid rgba(244, 63, 94, 0.06);
+    box-shadow: 0 20px 60px rgba(15, 20, 30, 0.08);
+    border: 1px solid var(--border);
 }
 
 .contact-form-title {

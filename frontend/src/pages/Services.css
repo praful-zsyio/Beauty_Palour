@@ -7,7 +7,7 @@
 .page-hero {
     position: relative;
     padding: 8rem 0 4rem;
-    background: linear-gradient(160deg, #1a1a2e 0%, #2d1541 60%, #1a1a2e 100%);
+    background: var(--dark);
     text-align: center;
     overflow: hidden;
 }
@@ -15,7 +15,9 @@
 .page-hero-bg {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 50% 100%, rgba(244, 63, 94, 0.15) 0%, transparent 65%);
+    background:
+        linear-gradient(180deg, rgba(15, 20, 30, 0.78) 0%, rgba(15, 20, 30, 0.58) 50%, rgba(10, 12, 18, 0.92) 100%),
+        url('/images/hero-salon.jpg') center / cover no-repeat;
 }
 
 .page-hero-content {
@@ -53,9 +55,9 @@
     position: relative;
     display: flex;
     align-items: center;
-    background: white;
-    border: 1.5px solid rgba(244, 63, 94, 0.15);
-    border-radius: var(--radius-full);
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: 0;
     padding: 0 1.25rem;
     box-shadow: var(--shadow-sm);
 }
@@ -92,14 +94,14 @@
 }
 
 .sort-select {
-    border-radius: var(--radius-full) !important;
+    border-radius: 0 !important;
 }
 
 /* View Toggle */
 .view-toggle {
     display: flex;
-    border: 1.5px solid rgba(244, 63, 94, 0.15);
-    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    border-radius: 0;
     overflow: hidden;
 }
 
@@ -119,9 +121,9 @@
 
 /* Filter Panel */
 .filter-panel {
-    background: white;
-    border: 1px solid rgba(244, 63, 94, 0.1);
-    border-radius: var(--radius-md);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 0;
     padding: 1.25rem 1.5rem;
     margin-bottom: 1.5rem;
     display: flex;
@@ -147,9 +149,9 @@
 
 .category-pill {
     padding: 0.5rem 1.25rem;
-    border: 1.5px solid rgba(244, 63, 94, 0.15);
-    border-radius: var(--radius-full);
-    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 0;
+    background: var(--paper);
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--slate);
@@ -166,7 +168,7 @@
     background: var(--gradient-primary);
     color: white;
     border-color: transparent;
-    box-shadow: 0 4px 16px rgba(244, 63, 94, 0.3);
+    box-shadow: 0 4px 16px var(--border);
 }
 
 .results-count {
@@ -229,8 +231,8 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 1.5px solid rgba(244, 63, 94, 0.2);
-    background: white;
+    border: 1.5px solid var(--border);
+    background: var(--paper);
     font-size: 0.875rem;
     cursor: pointer;
     transition: var(--transition-fast);
@@ -246,7 +248,7 @@
     background: var(--gradient-primary);
     color: white;
     border-color: transparent;
-    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+    box-shadow: 0 4px 12px var(--border);
 }
 
 @media(max-width:900px) {

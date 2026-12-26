@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiCalendar, FiClock, FiUser, FiPhone, FiMail, FiCheck } from 'react-icons/fi';
@@ -99,8 +99,8 @@ export default function BookAppointment() {
     return (
         <div className="book-page">
             <Helmet>
-                <title>Book Appointment | Kiran Beauty Salon</title>
-                <meta name="description" content="Book your beauty appointment at Kiran Beauty Salon & Academy." />
+                <title>Book Appointment | Shivani Beauty Salon</title>
+                <meta name="description" content="Book your beauty appointment at Shivani Beauty Salon & Academy." />
             </Helmet>
 
             <section className="page-hero" style={{ paddingBottom: '3rem' }}>

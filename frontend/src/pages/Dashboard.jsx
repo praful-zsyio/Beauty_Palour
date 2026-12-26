@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiCalendar, FiUser, FiEdit, FiLogOut, FiClock, FiCheck, FiX } from 'react-icons/fi';
@@ -44,7 +44,7 @@ export default function Dashboard() {
     return (
         <div className="dashboard-page">
             <Helmet>
-                <title>My Dashboard | Kiran Beauty Salon</title>
+                <title>My Dashboard | Shivani Beauty Salon</title>
             </Helmet>
 
             <section className="page-hero" style={{ paddingBottom: '3rem' }}>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiClock, FiStar, FiCalendar, FiArrowLeft, FiCheck } from 'react-icons/fi';
@@ -33,7 +33,7 @@ export default function ServiceDetail() {
     return (
         <div className="service-detail-page">
             <Helmet>
-                <title>{service.name} | Kiran Beauty Salon</title>
+                <title>{service.name} | Shivani Beauty Salon</title>
                 <meta name="description" content={service.shortDescription || service.description?.slice(0, 155)} />
             </Helmet>
 

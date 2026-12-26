@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
@@ -24,7 +24,7 @@ export default function Login() {
     return (
         <div className="auth-page">
             <Helmet>
-                <title>Sign In | Kiran Beauty Salon</title>
+                <title>Sign In | Shivani Beauty Salon</title>
             </Helmet>
             <div className="auth-bg">
                 <div className="auth-orb auth-orb-1" />
@@ -34,7 +34,7 @@ export default function Login() {
                 <div className="auth-header">
                     <GiFlowerTwirl className="auth-logo-icon" />
                     <h1 className="auth-title">Welcome Back</h1>
-                    <p className="auth-subtitle">Sign in to your Kiran Beauty account</p>
+                    <p className="auth-subtitle">Sign in to your Shivani Beauty account</p>
                 </div>
                 <form onSubmit={handleSubmit} className="auth-form">
                     <div className="form-group">
@@ -64,7 +64,7 @@ export default function Login() {
                         {isLoading ? '⏳ Signing in...' : 'Sign In →'}
                     </button>
                 </form>
-                <div className="divider"><span>New to Kiran Beauty?</span></div>
+                <div className="divider"><span>New to Shivani Beauty?</span></div>
                 <Link to="/register" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>
                     Create an Account
                 </Link>

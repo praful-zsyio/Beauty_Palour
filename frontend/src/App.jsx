@@ -46,15 +46,16 @@ function App() {
             duration: 4000,
             style: {
               fontFamily: "'Inter', sans-serif",
-              fontSize: '0.9rem',
-              borderRadius: '12px',
-              background: '#1a1a2e',
-              color: '#fff',
+              fontSize: '0.88rem',
+              borderRadius: '0px',
+              background: '#0F141E',
+              color: '#F1EEE8',
+              border: '1px solid rgba(241,238,232,0.18)',
               padding: '12px 20px',
-              boxShadow: '0 8px 32px rgba(26,26,46,0.3)',
+              boxShadow: 'none',
             },
-            success: { iconTheme: { primary: '#f43f5e', secondary: '#fff' } },
-            error: { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
+            success: { iconTheme: { primary: '#B8893A', secondary: '#0F141E' } },
+            error: { iconTheme: { primary: '#C44536', secondary: '#F1EEE8' } },
           }}
         />
         <Navbar />

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiUser, FiMail, FiPhone, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
@@ -26,7 +26,7 @@ export default function Register() {
     return (
         <div className="auth-page">
             <Helmet>
-                <title>Create Account | Kiran Beauty Salon</title>
+                <title>Create Account | Shivani Beauty Salon</title>
             </Helmet>
             <div className="auth-bg">
                 <div className="auth-orb auth-orb-1" />
@@ -35,7 +35,7 @@ export default function Register() {
             <motion.div className="auth-card auth-card-wide" initial={{ opacity: 0, y: 30, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.5 }}>
                 <div className="auth-header">
                     <GiFlowerTwirl className="auth-logo-icon" />
-                    <h1 className="auth-title">Join Kiran Beauty</h1>
+                    <h1 className="auth-title">Join Shivani Beauty</h1>
                     <p className="auth-subtitle">Create your account to book appointments and more</p>
                 </div>
                 <form onSubmit={handleSubmit} className="auth-form">

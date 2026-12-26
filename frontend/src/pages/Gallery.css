@@ -11,16 +11,16 @@
 
 .salon-photo-item {
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
+  box-shadow: 0 8px 24px rgba(15, 20, 30, 0.12);
   transition: box-shadow 0.3s;
 }
 
 .salon-photo-item:hover {
-  box-shadow: 0 16px 40px rgba(244, 63, 94, 0.2);
+  box-shadow: 0 16px 40px var(--border);
 }
 
 .salon-photo-item img {
@@ -38,7 +38,7 @@
 .salon-photo-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(26,26,46,0.75) 0%, transparent 55%);
+  background: linear-gradient(to top, rgba(15, 20, 30, 0.75) 0%, transparent 55%);
   opacity: 0;
   transition: opacity 0.35s;
   display: flex;
@@ -68,7 +68,7 @@
 }
 
 .gallery-item {
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   overflow: hidden;
   aspect-ratio: 1;
   cursor: pointer;
@@ -95,7 +95,7 @@
 .gallery-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(26,26,46,0.85) 0%, transparent 60%);
+  background: linear-gradient(to top, rgba(15, 20, 30, 0.85) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
   display: flex;
@@ -120,9 +120,9 @@
 .category-pills { display: flex; gap: 0.625rem; flex-wrap: wrap; }
 .category-pill {
   padding: 0.5rem 1.25rem;
-  border: 1.5px solid rgba(244,63,94,0.15);
-  border-radius: var(--radius-full);
-  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 0;
+  background: var(--paper);
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--slate);

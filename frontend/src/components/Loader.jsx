@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { GiFlowerTwirl } from 'react-icons/gi';
 
 export default function Loader() {
@@ -20,7 +20,7 @@ export default function Loader() {
           transition={{ duration: 1.5, repeat: Infinity }}
           style={{ fontFamily: 'Playfair Display, serif', color: '#fda4af', fontSize: '1.1rem', letterSpacing: '0.1em' }}
         >
-          Kiran Beauty
+          Shivani Beauty
         </motion.p>
       </div>
     </div>

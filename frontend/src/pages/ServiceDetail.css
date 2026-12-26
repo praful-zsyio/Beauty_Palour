@@ -31,7 +31,7 @@
 }
 
 .detail-image {
-    border-radius: var(--radius-xl);
+    border-radius: 0;
     overflow: hidden;
     position: relative;
     height: 480px;
@@ -60,7 +60,7 @@
     background: var(--gradient-primary);
     color: white;
     padding: 0.4rem 1rem;
-    border-radius: var(--radius-full);
+    border-radius: 0;
     font-weight: 700;
     font-size: 0.85rem;
 }
@@ -126,13 +126,13 @@
     font-weight: 600;
     background: #dcfce7;
     padding: 3px 10px;
-    border-radius: var(--radius-full);
+    border-radius: 0;
 }
 
 .detail-tabs {
     display: flex;
     gap: 0;
-    border-bottom: 2px solid rgba(244, 63, 94, 0.1);
+    border-bottom: 2px solid var(--border);
     margin-bottom: 1.25rem;
 }
 

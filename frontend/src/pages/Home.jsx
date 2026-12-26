@@ -1,429 +1,470 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FiArrowRight, FiStar, FiCalendar, FiAward, FiPhone } from 'react-icons/fi';
+import { motion } from 'framer-motion';
+import { FiArrowRight, FiStar, FiCalendar, FiAward, FiPhone, FiChevronDown, FiShield, FiHeart, FiFeather } from 'react-icons/fi';
 import { GiFlowerTwirl, GiLipstick, GiNails, GiHairStrands } from 'react-icons/gi';
 import { Helmet } from 'react-helmet-async';
 import { useServiceStore } from '../store';
 import ServiceCard from '../components/ServiceCard';
 import './Home.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const stats = [
-  { number: '5000+', label: 'Happy Clients', icon: '😊' },
-  { number: '15+', label: 'Years Experience', icon: '⭐' },
-  { number: '50+', label: 'Expert Artists', icon: '💄' },
-  { number: '200+', label: 'Services Offered', icon: '✨' },
+  { number: '5000+', label: 'Happy Clients', index: '01' },
+  { number: '15+', label: 'Years Experience', index: '02' },
+  { number: '50+', label: 'Expert Artists', index: '03' },
+  { number: '200+', label: 'Services Offered', index: '04' },
 ];
 
 const categories = [
-  { name: 'Hair Care', icon: GiHairStrands, desc: 'Cuts, Color & Styling', color: '#fdf2f8', accent: '#ec4899', emoji: '💇' },
-  { name: 'Bridal', icon: GiFlowerTwirl, desc: 'Complete Bridal Packages', color: '#fef9e7', accent: '#d4a843', emoji: '👰' },
-  { name: 'Makeup', icon: GiLipstick, desc: 'Party & Event Makeup', color: '#fff1f2', accent: '#f43f5e', emoji: '💄' },
-  { name: 'Nail Art', icon: GiNails, desc: 'Manicure & Pedicure', color: '#f0fdf4', accent: '#22c55e', emoji: '💅' },
-  { name: 'Skin Care', icon: GiFlowerTwirl, desc: 'Facials & Treatments', color: '#fff7ed', accent: '#f97316', emoji: '✨' },
-  { name: 'Spa', icon: GiFlowerTwirl, desc: 'Relaxation & Wellness', color: '#f0f9ff', accent: '#0ea5e9', emoji: '🧖' },
+  { name: 'Hair Care', icon: GiHairStrands, desc: 'Cuts, Color & Styling', index: '01', image: '/images/cat-hair.jpg' },
+  { name: 'Bridal', icon: GiFlowerTwirl, desc: 'Complete Bridal Packages', index: '02', image: '/images/cat-bridal.jpg' },
+  { name: 'Makeup', icon: GiLipstick, desc: 'Party & Event Makeup', index: '03', image: '/images/cat-makeup.jpg' },
+  { name: 'Nail Art', icon: GiNails, desc: 'Manicure & Pedicure', index: '04', image: '/images/cat-nails.jpg' },
+  { name: 'Skin Care', icon: GiFlowerTwirl, desc: 'Facials & Treatments', index: '05', image: '/images/cat-skin.jpg' },
+  { name: 'Spa', icon: GiFlowerTwirl, desc: 'Relaxation & Wellness', index: '06', image: '/images/cat-spa.jpg' },
 ];
 
 const testimonials = [
-  { name: 'Priya Sharma', role: 'Bride', rating: 5, text: 'Kiran Beauty transformed my wedding day! The bridal makeup was absolutely stunning and lasted all day. I felt like a princess! Highly recommend to every bride.', avatar: 'P' },
-  { name: 'Anita Patel', role: 'Regular Client', rating: 5, text: 'The best salon experience I\'ve ever had. The staff is professional, the ambience is luxurious, and the results are always amazing. Worth every rupee!', avatar: 'A' },
+  { name: 'Priya Sharma', role: 'Bride', rating: 5, text: 'Shivani Beauty transformed my wedding day! The bridal makeup was absolutely stunning and lasted all day. I felt like a princess! Highly recommend to every bride.', avatar: 'P' },
+  { name: 'Anita Patel', role: 'Regular Client', rating: 5, text: "The best salon experience I've ever had. The staff is professional, the ambience is luxurious, and the results are always amazing. Worth every rupee!", avatar: 'A' },
   { name: 'Sunita Verma', role: 'Academy Student', rating: 5, text: 'Enrolled in their makeup course and it completely changed my career! The trainers are world-class and the curriculum is industry-focused. Got placed within a month!', avatar: 'S' },
+];
+
+const whyFeatures = [
+  { icon: FiAward, title: 'Expert Artists', desc: 'Internationally trained beauty professionals' },
+  { icon: FiFeather, title: 'Premium Products', desc: 'Only certified, skin-safe luxury products' },
+  { icon: FiShield, title: 'Hygienic Standards', desc: 'ISO-certified cleanliness protocols' },
+  { icon: FiHeart, title: 'Personalized Care', desc: 'Customized services for every client' },
 ];
 
 export default function Home() {
   const heroRef = useRef(null);
-  const statsRef = useRef(null);
   const { services, fetchServices, isLoading } = useServiceStore();
-  const { scrollYProgress } = useScroll();
-  const parallaxY = useTransform(scrollYProgress, [0, 0.3], [0, -80]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.3], [1, 1.05]);
 
   useEffect(() => {
     fetchServices({ featured: true, limit: 6 });
   }, []);
 
-  useEffect(() => {
-    // GSAP Hero animation
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-badge', { opacity: 0, y: 30, duration: 0.8, delay: 0.3 });
-      gsap.from('.hero-title', { opacity: 0, y: 50, duration: 1, delay: 0.5, ease: 'power3.out' });
-      gsap.from('.hero-subtitle', { opacity: 0, y: 30, duration: 0.8, delay: 0.8 });
-      gsap.from('.hero-actions', { opacity: 0, y: 30, duration: 0.8, delay: 1.0 });
-      gsap.from('.hero-floating-card', {
-        opacity: 0, scale: 0.8, stagger: 0.2, delay: 1.2, duration: 0.6, ease: 'back.out(1.7)',
-      });
-      gsap.from('.hero-orb', {
-        opacity: 0, scale: 0, stagger: 0.15, duration: 1.5, delay: 0.2, ease: 'elastic.out(1, 0.5)',
-      });
-
-      // Stats counter animation
-      if (statsRef.current) {
-        gsap.from('.stat-item', {
-          scrollTrigger: { trigger: statsRef.current, start: 'top 80%' },
-          opacity: 0, y: 40, stagger: 0.15, duration: 0.7, ease: 'power2.out',
-        });
-      }
-
-      // Category cards scroll animation
-      gsap.from('.category-card', {
-        scrollTrigger: { trigger: '.categories-grid', start: 'top 80%' },
-        opacity: 0, y: 60, stagger: 0.1, duration: 0.6, ease: 'power2.out',
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <main ref={heroRef}>
+    <main ref={heroRef} className="home-page">
       <Helmet>
-        <title>Kiran Beauty Salon & Academy | Premium Beauty Services</title>
-        <meta name="description" content="Premium beauty salon and academy offering bridal makeup, hair styling, skin treatments, nail art, spa services and professional beauty courses." />
+        <title>Shivani Beauty Salon & Academy | Premium Beauty Services</title>
+        <meta
+          name="description"
+          content="Premium beauty salon and academy offering bridal makeup, hair styling, skin treatments, nail art, spa services and professional beauty courses."
+        />
       </Helmet>
 
       {/* ===== HERO ===== */}
       <section className="hero">
-        <motion.div className="hero-bg" style={{ scale: heroScale }}>
-          <div className="hero-orb orb-1" />
-          <div className="hero-orb orb-2" />
-          <div className="hero-orb orb-3" />
-          <div className="hero-particles">
-            {[...Array(20)].map((_, i) => (
-              <div key={i} className="particle" style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 4}s`,
-                animationDuration: `${3 + Math.random() * 4}s`,
-              }} />
-            ))}
-          </div>
-        </motion.div>
+        <div className="hero-bg" aria-hidden="true">
+          <img src="/images/hero-salon.jpg" alt="" className="hero-bg-image" />
+          <div className="hero-vignette" />
+        </div>
 
-        <div className="hero-overlay" />
-
-        <motion.div className="hero-content" style={{ y: parallaxY }}>
+        <div className="hero-content">
           <div className="container">
-            <div className="hero-inner">
-              <div className="hero-badge">
-                <GiFlowerTwirl className="badge-icon" />
-                <span>Premium Beauty Salon & Academy</span>
-                <GiFlowerTwirl className="badge-icon" />
+            <div className="hero-layout">
+              <div className="hero-inner">
+                <motion.p
+                  className="hero-eyebrow"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  Premium Beauty Salon &amp; Academy
+                </motion.p>
+
+                <motion.h1
+                  className="hero-title"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  Discover Your
+                  <br />
+                  <span className="hero-title-accent">True Beauty</span>
+                  <br />
+                  <em className="hero-title-italic">Unleashed</em>
+                </motion.h1>
+
+                <motion.p
+                  className="hero-subtitle"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  Experience world-class beauty treatments by expert artists.
+                  From bridal transformations to everyday glamour — we make every moment magical.
+                </motion.p>
+
+                <motion.div
+                  className="hero-actions"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.85, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Link to="/book" className="btn btn-brass btn-lg">
+                    <FiCalendar size={15} />
+                    Book Appointment
+                  </Link>
+                  <Link to="/services" className="btn btn-ghost btn-lg">
+                    Explore Services
+                    <FiArrowRight size={15} />
+                  </Link>
+                </motion.div>
+
+                <motion.div
+                  className="hero-trust"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 0.62 }}
+                >
+                  <div className="trust-stars">
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <FiStar key={i} size={13} style={{ fill: 'var(--brass-hi)', color: 'var(--brass-hi)' }} />
+                    ))}
+                  </div>
+                  <span>4.9/5 from 2,000+ reviews</span>
+                </motion.div>
               </div>
 
-              <h1 className="hero-title">
-                Discover Your
-                <span className="hero-title-accent">
-                  <br />True Beauty
-                </span>
-                <br />
-                <em>Unleashed</em>
-              </h1>
-
-              <p className="hero-subtitle">
-                Experience world-class beauty treatments by expert artists.
-                From bridal transformations to everyday glamour — we make every moment magical.
-              </p>
-
-              <div className="hero-actions">
-                <Link to="/book" className="btn btn-gold btn-lg">
-                  <FiCalendar size={18} />
-                  Book Appointment
-                </Link>
-                <Link to="/services" className="btn btn-ghost btn-lg">
-                  Explore Services
-                  <FiArrowRight size={18} />
-                </Link>
-              </div>
-
-              <div className="hero-trust">
-                <div className="trust-stars">
-                  {[1, 2, 3, 4, 5].map((i) => <FiStar key={i} style={{ fill: '#f59e0b', color: '#f59e0b' }} />)}
-                </div>
-                <span>4.9/5 from 2,000+ reviews</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Floating Cards */}
-          <div className="hero-floating-cards">
-            <motion.div
-              className="hero-floating-card card-1"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <span>💄</span> <div><p>Bridal Special</p><p>Starting ₹5,000</p></div>
-            </motion.div>
-            <motion.div
-              className="hero-floating-card card-2"
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-            >
-              <span>⭐</span> <div><p>Top Rated</p><p>5000+ Clients</p></div>
-            </motion.div>
-            <motion.div
-              className="hero-floating-card card-3"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            >
-              <span>🎓</span> <div><p>Academy</p><p>Enroll Now</p></div>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        <div className="hero-scroll-indicator">
-          <motion.div
-            className="scroll-dot"
-            animate={{ y: [0, 10, 0], opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
-        </div>
-      </section>
-
-      {/* ===== STATS ===== */}
-      <section className="stats-section" ref={statsRef}>
-        <div className="container">
-          <div className="stats-grid">
-            {stats.map((stat, i) => (
-              <div key={i} className="stat-item">
-                <div className="stat-emoji">{stat.icon}</div>
-                <h3 className="stat-number">{stat.number}</h3>
-                <p className="stat-label">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CATEGORIES ===== */}
-      <section className="section categories-section">
-        <div className="container">
-          <motion.div
-            className="section-header text-center"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="section-label" style={{ justifyContent: 'center' }}>Our Expertise</div>
-            <h2 className="section-title">
-              Services That <span className="text-gradient">Transform</span> You
-            </h2>
-            <p className="section-desc">
-              From head to toe, we offer complete beauty solutions tailored just for you.
-            </p>
-          </motion.div>
-
-          <div className="categories-grid">
-            {categories.map((cat, i) => (
-              <Link
-                key={cat.name}
-                to={`/services?category=${cat.name.replace(' ', '')}`}
-                className="category-card"
-                style={{ '--cat-accent': cat.accent, '--cat-bg': cat.color }}
+              {/* Architectural Ledger Highlights */}
+              <motion.aside
+                className="hero-ledger"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.95, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="category-emoji">{cat.emoji}</div>
-                <h3 className="category-name">{cat.name}</h3>
-                <p className="category-desc">{cat.desc}</p>
-                <div className="category-arrow">→</div>
-              </Link>
-            ))}
+                <div className="ledger-row">
+                  <span className="ledger-idx">01</span>
+                  <div className="ledger-copy">
+                    <p className="ledger-title">Bridal Special</p>
+                    <p className="ledger-sub">Starting ₹5,000</p>
+                  </div>
+                </div>
+                <div className="ledger-row">
+                  <span className="ledger-idx">02</span>
+                  <div className="ledger-copy">
+                    <p className="ledger-title">Top Rated</p>
+                    <p className="ledger-sub">5000+ Clients</p>
+                  </div>
+                </div>
+                <div className="ledger-row">
+                  <span className="ledger-idx">03</span>
+                  <div className="ledger-copy">
+                    <p className="ledger-title">Academy</p>
+                    <p className="ledger-sub">Enroll Now</p>
+                  </div>
+                </div>
+              </motion.aside>
+            </div>
           </div>
         </div>
+
+        <a href="#stats" className="hero-scroll-cue" aria-label="Scroll down">
+          <span>Scroll to explore</span>
+          <FiChevronDown size={20} className="cue-chevron" />
+        </a>
       </section>
 
-      {/* ===== FEATURED SERVICES ===== */}
-      <section className="section featured-section">
-        <div className="container">
-          <motion.div
-            className="section-header"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
-              <div>
-                <div className="section-label">✨ Top Picks</div>
-                <h2 className="section-title">Featured <span className="text-gradient">Services</span></h2>
-              </div>
-              <Link to="/services" className="btn btn-outline">View All Services <FiArrowRight /></Link>
-            </div>
-          </motion.div>
-
-          {isLoading ? (
-            <div className="services-skeleton grid-3">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="skeleton" style={{ height: 380, borderRadius: '1.5rem' }} />
+      {/* ===== BONE PAPER SHEET ===== */}
+      <div className="sheet">
+        {/* ===== STATS ===== */}
+        <section id="stats" className="stats-section">
+          <div className="container">
+            <div className="stats-grid">
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  className="stat-item"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <span className="stat-idx">{stat.index}</span>
+                  <h3 className="stat-number">{stat.number}</h3>
+                  <p className="stat-label">{stat.label}</p>
+                </motion.div>
               ))}
             </div>
-          ) : services.length > 0 ? (
-            <div className="grid grid-3" style={{ marginTop: '2.5rem' }}>
-              {services.map((s, i) => <ServiceCard key={s._id} service={s} index={i} />)}
-            </div>
-          ) : (
-            <div className="empty-services">
-              <p>🌸 Services coming soon! Please add services via the admin panel.</p>
-              <Link to="/services" className="btn btn-primary" style={{ marginTop: '1rem' }}>
-                Browse All Services
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* ===== WHY US ===== */}
-      <section className="section why-section">
-        <div className="container">
-          <div className="why-grid">
+        {/* ===== CATEGORIES ===== */}
+        <section className="section categories-section">
+          <div className="container">
             <motion.div
-              className="why-image-side"
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              className="section-header-split"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="why-image-card">
-                <div className="why-image-emoji">🌟</div>
-                <div className="why-image-badge">
-                  <FiAward style={{ color: '#d4a843' }} />
-                  <span>Award Winning Salon</span>
-                </div>
+              <div>
+                <div className="section-label">Our Expertise</div>
+                <h2 className="section-title">
+                  Services That <span>Transform</span> You
+                </h2>
               </div>
-              <div className="why-image-stats">
-                <div className="why-stat">
-                  <span className="why-stat-num">15+</span>
-                  <span>Years of Excellence</span>
-                </div>
-                <div className="why-stat">
-                  <span className="why-stat-num">50+</span>
-                  <span>Expert Artists</span>
-                </div>
-              </div>
+              <p className="section-desc">
+                From head to toe, we offer complete beauty solutions tailored just for you.
+              </p>
             </motion.div>
 
-            <motion.div
-              className="why-content"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              <div className="section-label">Why Choose Us</div>
-              <h2 className="section-title">
-                The <span className="text-gradient">Kiran</span> Difference
-              </h2>
-              <p style={{ color: 'var(--slate)', lineHeight: 1.8, margin: '1rem 0 2rem' }}>
-                We blend artistry with expertise to deliver beauty experiences that go beyond expectations. Our team of certified professionals use only premium products and the latest techniques.
-              </p>
-              <div className="why-features">
-                {[
-                  { icon: '🏆', title: 'Expert Artists', desc: 'Internationally trained beauty professionals' },
-                  { icon: '🌿', title: 'Premium Products', desc: 'Only certified, skin-safe luxury products' },
-                  { icon: '✨', title: 'Hygienic Standards', desc: 'ISO-certified cleanliness protocols' },
-                  { icon: '💝', title: 'Personalized Care', desc: 'Customized services for every client' },
-                ].map((f, i) => (
+            <div className="categories-grid">
+              {categories.map((cat, i) => {
+                const Icon = cat.icon;
+                return (
                   <motion.div
-                    key={f.title}
-                    className="why-feature"
-                    initial={{ opacity: 0, y: 20 }}
+                    key={cat.name}
+                    initial={{ opacity: 0, y: 26 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 + 0.4 }}
+                    transition={{ duration: 0.55, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <div className="feature-icon-box">{f.icon}</div>
-                    <div>
-                      <h4>{f.title}</h4>
-                      <p>{f.desc}</p>
-                    </div>
+                    <Link
+                      to={`/services?category=${cat.name.replace(' ', '')}`}
+                      className="category-card"
+                    >
+                      <div className="category-media">
+                        <img src={cat.image} alt={cat.name} loading="lazy" />
+                      </div>
+                      <div className="category-body">
+                        <div className="category-top">
+                          <span className="category-idx">{cat.index}</span>
+                          <Icon className="category-icon" size={18} />
+                        </div>
+                        <h3 className="category-name">{cat.name}</h3>
+                        <p className="category-desc">{cat.desc}</p>
+                        <span className="category-arrow">
+                          <FiArrowRight size={15} />
+                        </span>
+                      </div>
+                    </Link>
                   </motion.div>
-                ))}
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ===== FEATURED SERVICES ===== */}
+        <section className="section featured-section">
+          <div className="container">
+            <motion.div
+              className="section-header-split"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div>
+                <div className="section-label">Top Picks</div>
+                <h2 className="section-title">
+                  Featured <span>Services</span>
+                </h2>
               </div>
-              <Link to="/about" className="btn btn-primary btn-lg" style={{ marginTop: '1.5rem' }}>
-                Learn More About Us <FiArrowRight />
+              <Link to="/services" className="btn btn-ink">
+                View All Services <FiArrowRight size={14} />
               </Link>
             </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* ===== TESTIMONIALS ===== */}
-      <section className="section testimonials-section">
-        <div className="container">
-          <motion.div
-            className="section-header text-center"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="section-label" style={{ justifyContent: 'center' }}>💬 Client Stories</div>
-            <h2 className="section-title">
-              What Our <span className="text-gradient">Clients</span> Say
-            </h2>
-          </motion.div>
-          <div className="testimonials-grid" style={{ marginTop: '2.5rem' }}>
-            {testimonials.map((t, i) => (
+            {isLoading ? (
+              <div className="services-skeleton grid-3">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="skeleton" style={{ height: 380 }} />
+                ))}
+              </div>
+            ) : services.length > 0 ? (
+              <div className="grid grid-3" style={{ marginTop: '2.5rem' }}>
+                {services.map((s, i) => (
+                  <ServiceCard key={s._id} service={s} index={i} />
+                ))}
+              </div>
+            ) : (
+              <div className="empty-services">
+                <p>Services coming soon! Please add services via the admin panel.</p>
+                <Link to="/services" className="btn btn-brass" style={{ marginTop: '1.25rem' }}>
+                  Browse All Services
+                </Link>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ===== WHY US (Editorial Split) ===== */}
+        <section className="section why-section">
+          <div className="container">
+            <div className="why-grid">
               <motion.div
-                key={t.name}
-                className="testimonial-card"
-                initial={{ opacity: 0, y: 40 }}
+                className="why-visual"
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.6 }}
-                whileHover={{ y: -6 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="testimonial-stars">
-                  {[...Array(t.rating)].map((_, j) => (
-                    <FiStar key={j} style={{ fill: '#f59e0b', color: '#f59e0b' }} size={14} />
-                  ))}
-                </div>
-                <p className="testimonial-text">"{t.text}"</p>
-                <div className="testimonial-author">
-                  <div className="author-avatar">{t.avatar}</div>
-                  <div>
-                    <p className="author-name">{t.name}</p>
-                    <p className="author-role">{t.role}</p>
+                <div className="why-monolith">
+                  <img
+                    src="/images/studio-editorial.jpg"
+                    alt="Shivani Beauty Salon & Academy studio craft"
+                    className="why-monolith-img"
+                    loading="lazy"
+                  />
+                  <div className="why-monolith-scrim" aria-hidden="true" />
+                  <div className="why-monolith-top">
+                    <span className="why-mono-label">Est. Studio</span>
+                    <FiAward size={20} style={{ color: 'var(--brass-hi)' }} />
+                  </div>
+                  <div className="why-monolith-body">
+                    <p className="why-monolith-serif">Award Winning Salon</p>
+                    <p className="why-monolith-num">15+</p>
+                  </div>
+                  <div className="why-monolith-foot">
+                    <div>
+                      <span className="why-stat-num">15+</span>
+                      <span className="why-stat-label">Years of Excellence</span>
+                    </div>
+                    <div>
+                      <span className="why-stat-num">50+</span>
+                      <span className="why-stat-label">Expert Artists</span>
+                    </div>
                   </div>
                 </div>
               </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ===== CTA BANNER ===== */}
-      <section className="cta-section">
-        <div className="container">
-          <motion.div
-            className="cta-card"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="cta-orb cta-orb-1" />
-            <div className="cta-orb cta-orb-2" />
-            <div className="cta-content">
-              <h2 className="cta-title">
-                Ready for Your <span className="text-gold">Beauty</span> Transformation?
-              </h2>
-              <p className="cta-desc">
-                Book your appointment today and get 20% OFF your first visit!
-              </p>
-              <div className="cta-actions">
-                <Link to="/book" className="btn btn-gold btn-lg">
-                  <FiCalendar /> Book Appointment
+              <motion.div
+                className="why-content"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="section-label">Why Choose Us</div>
+                <h2 className="section-title why-title">
+                  The <span>Shivani</span> Difference
+                </h2>
+                <p className="why-body">
+                  We blend artistry with expertise to deliver beauty experiences that go beyond expectations. Our team of certified professionals use only premium products and the latest techniques.
+                </p>
+
+                <div className="why-features">
+                  {whyFeatures.map((f, i) => {
+                    const Icon = f.icon;
+                    return (
+                      <motion.div
+                        key={f.title}
+                        className="why-feature"
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: i * 0.08 + 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <div className="feature-icon-box">
+                          <Icon size={18} />
+                        </div>
+                        <div>
+                          <h4>{f.title}</h4>
+                          <p>{f.desc}</p>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                <Link to="/about" className="btn btn-ink btn-lg" style={{ marginTop: '2rem' }}>
+                  Learn More About Us <FiArrowRight size={15} />
                 </Link>
-                <a href="tel:+919876543210" className="btn btn-ghost btn-lg">
-                  <FiPhone /> Call Us Now
-                </a>
-              </div>
+              </motion.div>
             </div>
-          </motion.div>
-        </div>
-      </section>
+          </div>
+        </section>
+
+        {/* ===== TESTIMONIALS (Receipt-style Editorial Notes) ===== */}
+        <section className="section testimonials-section">
+          <div className="container">
+            <motion.div
+              className="section-header-split"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div>
+                <div className="section-label">Client Stories</div>
+                <h2 className="section-title">
+                  What Our <span>Clients</span> Say
+                </h2>
+              </div>
+            </motion.div>
+
+            <div className="testimonials-grid">
+              {testimonials.map((t, i) => (
+                <motion.article
+                  key={t.name}
+                  className="testimonial-card"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="testimonial-head">
+                    <div className="testimonial-stars">
+                      {[...Array(t.rating)].map((_, j) => (
+                        <FiStar key={j} size={13} style={{ fill: 'var(--brass)', color: 'var(--brass)' }} />
+                      ))}
+                    </div>
+                    <span className="testimonial-num">0{i + 1}</span>
+                  </div>
+                  <p className="testimonial-text">&ldquo;{t.text}&rdquo;</p>
+                  <div className="testimonial-rule" />
+                  <div className="testimonial-author">
+                    <div className="author-avatar">{t.avatar}</div>
+                    <div>
+                      <p className="author-name">{t.name}</p>
+                      <p className="author-role">{t.role}</p>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===== CTA BANNER ===== */}
+        <section className="cta-section">
+          <div className="container">
+            <motion.div
+              className="cta-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img src="/images/academy-vanity.jpg" alt="" className="cta-bg-image" aria-hidden="true" />
+              <div className="cta-bg-scrim" aria-hidden="true" />
+              <div className="cta-content">
+                <p className="cta-eyebrow">First Visit Offer</p>
+                <h2 className="cta-title">
+                  Ready for Your <span>Beauty</span> Transformation?
+                </h2>
+                <p className="cta-desc">
+                  Book your appointment today and get 20% OFF your first visit!
+                </p>
+                <div className="cta-actions">
+                  <Link to="/book" className="btn btn-brass btn-lg">
+                    <FiCalendar size={15} /> Book Appointment
+                  </Link>
+                  <a href="tel:+919876543210" className="btn btn-ghost btn-lg">
+                    <FiPhone size={15} /> Call Us Now
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

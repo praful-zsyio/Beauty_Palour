@@ -13,13 +13,13 @@
 
 .story-big-card {
     background: var(--gradient-warm);
-    border-radius: var(--radius-xl);
+    border-radius: 0;
     height: 320px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    border: 1px solid rgba(244, 63, 94, 0.1);
+    border: 1px solid var(--border);
 }
 
 .story-emoji {
@@ -33,12 +33,12 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background: white;
+    background: var(--paper);
     padding: 0.5rem 1rem;
-    border-radius: var(--radius-full);
+    border-radius: 0;
     font-size: 0.8rem;
     font-weight: 600;
-    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.1);
+    box-shadow: 0 4px 16px rgba(15, 20, 30, 0.1);
 }
 
 .story-small-cards {
@@ -48,9 +48,9 @@
 
 .story-small-card {
     flex: 1;
-    background: white;
-    border: 1px solid rgba(244, 63, 94, 0.08);
-    border-radius: var(--radius-md);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 0;
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -139,11 +139,11 @@
 }
 
 .timeline-card {
-    background: white;
-    border-radius: var(--radius-md);
+    background: var(--paper);
+    border-radius: 0;
     padding: 1.25rem 1.5rem;
-    box-shadow: 0 4px 20px rgba(26, 26, 46, 0.06);
-    border: 1px solid rgba(244, 63, 94, 0.08);
+    box-shadow: 0 4px 20px rgba(15, 20, 30, 0.06);
+    border: 1px solid var(--border);
     max-width: 280px;
 }
 
@@ -177,17 +177,17 @@
     border-radius: 50%;
     background: var(--gradient-primary);
     transform: translateX(-50%);
-    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15);
+    box-shadow: 0 0 0 4px var(--border);
 }
 
 /* Team */
 .team-card {
-    background: white;
-    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border-radius: 0;
     padding: 2rem 1.5rem;
     text-align: center;
-    border: 1px solid rgba(244, 63, 94, 0.06);
-    box-shadow: 0 4px 20px rgba(26, 26, 46, 0.04);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(15, 20, 30, 0.04);
     transition: var(--transition-base);
 }
 
@@ -219,7 +219,7 @@
     color: var(--slate);
     background: var(--rose-50);
     padding: 3px 12px;
-    border-radius: var(--radius-full);
+    border-radius: 0;
 }
 
 @media (max-width: 900px) {

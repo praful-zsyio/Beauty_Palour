@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiSearch, FiFilter, FiGrid, FiList, FiX } from 'react-icons/fi';
@@ -66,7 +66,7 @@ export default function Services() {
     return (
         <div className="services-page">
             <Helmet>
-                <title>Our Services | Kiran Beauty Salon & Academy</title>
+                <title>Our Services | Shivani Beauty Salon & Academy</title>
                 <meta name="description" content="Browse our full range of beauty services including hair, skin, nails, makeup, bridal, spa and academy courses." />
             </Helmet>
 
