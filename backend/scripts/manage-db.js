@@ -1,4 +1,4 @@
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
 const fs = require('fs');
 
@@ -30,7 +30,7 @@ const clearTables = () => {
         console.log('❌ Database file does not exist. Run reset or start the server first.');
         return;
     }
-    const db = new Database(dbPath);
+    const db = new DatabaseSync(dbPath);
     console.log('🧹 Clearing all tables...');
     try {
         db.exec('DELETE FROM appointments');
@@ -50,7 +50,7 @@ const clearServices = () => {
         console.log('❌ Database file does not exist.');
         return;
     }
-    const db = new Database(dbPath);
+    const db = new DatabaseSync(dbPath);
     console.log('🧹 Deleting ALL services and reviews...');
     try {
         db.exec('DELETE FROM services');
