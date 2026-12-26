@@ -67,7 +67,8 @@ app.get('/api/test-public', (req, res) => {
 app.get('/api/health', (req, res) => {
     res.status(200).json({
         success: true,
-        message: '🌸 Kiran Beauty Salon API is running!',
+        message: 'Shivani Beauty Salon API is running!',
+        url: process.env.BACKEND_URL || 'https://beauty-palour-4.onrender.com',
         database: `SQLite (${dbDriver})`,
         dataFile: './data/kiran_beauty.db',
         encryption: isEncryptionConfigured() ? 'AES-256-GCM enabled' : 'not configured',

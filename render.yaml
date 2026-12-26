@@ -22,6 +22,8 @@ services:
         value: 30
       - key: SKIP_SEEDING
         value: "false"
+      - key: BACKEND_URL
+        value: https://beauty-palour-4.onrender.com
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
@@ -38,4 +40,4 @@ services:
     autoDeploy: true
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://beauty-palour-4.onrender.com/api
